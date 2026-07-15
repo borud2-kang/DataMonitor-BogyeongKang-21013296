@@ -29,24 +29,6 @@ DataMonitor/
 - **Controller**: 상태별 주문 건수 집계, 시료별 재고 상태(`여유` / `부족` / `고갈`) 판정 등
   비즈니스 로직을 수행한 뒤 View에 렌더링을 위임.
 
-## 실행 방법
-
-외부 의존성이 없는 순수 표준 라이브러리 프로젝트지만, 격리된 실행 환경을 위해 가상환경을 사용한다.
-
-```bash
-# 최초 1회: 가상환경 생성
-python -m venv .venv
-
-# 가상환경 활성화
-# Windows
-.venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-
-# 실행
-python main.py
-```
-
 메인 메뉴:
 
 | 입력 | 동작 |
