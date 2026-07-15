@@ -66,6 +66,23 @@ python main.py
    - `부족` : 재고가 미출고 수요보다 부족한 상태
    - `고갈` : 재고가 0인 상태
 
+### 잔여율 계산 로직
+
+`controller/monitor_controller.py`의 `_inventory_rows()`에서 계산한다. 재고(`stock`)와
+미출고 주문 수요(`demand` = `RESERVED`+`PRODUCING`+`CONFIRMED` 수량 합)를 합쳐 하나의
+"필요 총량(capacity)"으로 보고, 그중 현재 재고로 충당 가능한 비율을 잔여율로 표시한다.
+
+```python
+capacity = stock + demand
+ratio = stock / capacity if capacity > 0 else 1.0   # 수요가 0이면 100%로 표시
+```
+
+- 예) 재고 480ea, 미출고 수요 210ea → capacity = 690, ratio = 480/690 ≈ 0.696 → **잔여율 70%**
+- 재고가 0이면 capacity가 0이 아닌 이상 ratio도 0이 되어 잔여율 0% (상태는 `고갈`)로 표시된다.
+- 수요가 아예 없는 시료는 capacity가 0이 되어 `else` 분기로 잔여율 100%를 표시한다(재고 보유 자체가 여유이므로).
+
+이 값은 화면의 `[####------]` 막대(`view/monitor_view._bar`)와 퍼센트 숫자로 함께 표시된다.
+
 ## 실시간성 검증
 
 `data/samples.json`, `data/orders.json` 파일을 실행 중에 직접 수정하면(다른 프로세스가
